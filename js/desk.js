@@ -57,6 +57,7 @@
   // 游戏主页：每个标签页第一次打开 index.html 都先显示这一页；有存档时可以继续或重新开始
   const INTRO_KEY = 'beimian.introShown';
   function intro() {
+    try { window.bearStats && bearStats.screen('intro'); } catch (e) {}
     const hasSave = BM.flag('intro') || BM.flag('laptop');
     root.innerHTML = '<div class="intro"><div class="in">'
       + '<p class="maker"><img src="img/author-avatar.jpg" alt="">小熊饼干 出品</p>'  // 2026-11-15：开场页照 next.html（页头、小红书关注卡片、页脚声明）
@@ -82,6 +83,7 @@
   // ===== 锁屏 =====
   let lockStage = 0, pwTries = 0;
   function lock() {
+    try { window.bearStats && bearStats.screen('lock'); } catch (e) {}
     // 锁屏用系统默认壁纸：不放合照，不贴便利贴（密码在开场里就告诉玩家了）
     const wall = '<div class="wall wall-sys"></div>';
     const note = '';
@@ -126,6 +128,7 @@
   const PINS = [['fo', '文件资源管理器', SE ? 'folder.html#/down' : 'folder.html#/gei'], ['ed', 'Microsoft Edge', 'web.html#/search'], ['wx', '微信', 'wechat.html'], ['dt', '钉钉', 'ding.html']];
   const badge = ic => { const n = ic === 'wx' ? wxTotal() : ic === 'dt' ? dingTotal() : 0; return n ? '<span class="ibadge">' + n + '</span>' : ''; };
   function desktop() {
+    try { window.bearStats && bearStats.screen('desk'); } catch (e) {}
     root.innerHTML = '<div class="os"><div class="os-wall"></div><div class="os-icons" id="dicons"></div><div id="notify"></div><div class="os-taskbar" id="tb"></div>'
       + '<div class="gm"><button type="button" id="gmBtn" title="游戏菜单">≡</button><div class="gm-menu" id="gmMenu" hidden><b>重勘：柳林雨夜旧案</b><button type="button" id="gmRestart">重新开始</button><button type="button" id="gmClose">关闭菜单</button></div></div></div>';
     document.getElementById('gmBtn').addEventListener('click', () => { const m = document.getElementById('gmMenu'); m.hidden = !m.hidden; });

@@ -10,6 +10,9 @@
     document.addEventListener('DOMContentLoaded', () => { const b = document.createElement('div'); b.textContent = '开发者查看模式（所有门已开，不影响正常存档）'; b.style.cssText = 'position:fixed;right:8px;bottom:8px;z-index:99999;background:#c92a2a;color:#fff;font:12px sans-serif;padding:3px 8px;border-radius:4px;opacity:.85;pointer-events:none'; document.body.appendChild(b); });
   }
   const KEY = DEV ? 'beimian.state.dev' : 'beimian.state.v1';
+  // 作品统计：开发者模式整页停止统计；正常模式报告进入时是否已有存档。
+  try { const b = window.bearStats; if (b) { if (DEV) b.off(); else b.init({ save: localStorage.getItem(KEY) !== null }); } } catch (e) {}
+  const bs = (...a) => { try { window.bearStats && window.bearStats.p(...a); } catch (e) {} };
 
   function blank() { return { flags: {}, read: {}, seen: {}, ans: {}, ending: null }; }
   function load() {
@@ -59,6 +62,7 @@
       if (state.flags[name] === next) return;
       state.flags[name] = next;
       save(state);
+      bs('flag', name, next === true ? 1 : 0);
     },
     read(id) { return DEV ? true : !!load().read[id]; },
     markRead(id) {
@@ -66,6 +70,7 @@
       if (state.read[id]) return;
       state.read[id] = true;
       save(state);
+      bs('read', id);
     },
     seen(id) { return load().seen[id] || 0; },
     markSeen(id, n) {
@@ -75,16 +80,17 @@
       save(state);
     },
     ans(key) { return load().ans[key]; },
-    setAns(key, value) { const state = load(); state.ans[key] = value; save(state); },
+    setAns(key, value) { const state = load(); state.ans[key] = value; save(state); bs('ans', key); },
     clearInterview() {
       const state = load();
       Object.keys(state.ans || {}).forEach(k => { if (/^(step|tip|log|accused|sign|final|rescue|call.*|ivFail_.*)$/.test(k)) delete state.ans[k]; });  // 只清询问笔录和电话；妈妈的反问等别处的记录留着
       state.ending = null;
       ['called', 'dialed', 'signed', 'choice', 'rescueGo', 'endingSeen'].forEach(k => { delete state.flags[k]; });
       save(state);
+      bs('redo', 'interview');
     },
-    setEnding(kind) { const state = load(); state.ending = kind; state.flags.endingSeen = true; save(state); },
-    reset() { localStorage.removeItem(KEY); localStorage.removeItem('beimian.notified'); localStorage.removeItem('beimian.notified.v2'); window.dispatchEvent(new CustomEvent('bm-change')); },
+    setEnding(kind) { const state = load(); state.ending = kind; state.flags.endingSeen = true; save(state); bs('end', kind); },
+    reset() { bs('reset'); localStorage.removeItem(KEY); localStorage.removeItem('beimian.notified'); localStorage.removeItem('beimian.notified.v2'); window.dispatchEvent(new CustomEvent('bm-change')); },
     onChange(fn) { listeners.push(fn); },
     // 推送和门槛：条件写在 data.js 的 BM_DATA.conds 里。
     cond(name) {
