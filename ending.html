@@ -4,7 +4,7 @@
 <meta charset="utf-8"><script>(function(w,d){var q=[],ne=0,B=w.bearStats={g:"liulin",b:"gh-20261223",q:q};function f(k){return function(){if(!B.live&&q.length<300)q.push([Date.now(),k].concat([].slice.call(arguments)))}}function er(k,a,m){if(!B.live&&ne<20&&q.length<300){ne++;q.push([Date.now(),'e',k,a,m])}}function fn(u){return String(u||'').split(/[?#]/)[0].split('/').pop()}B.p=f('p');B.screen=f('screen');B.init=f('init');B.off=f('off');q.push([Date.now(),'h',location.hash]);w.addEventListener('hashchange',function(){if(!B.live&&q.length<300)q.push([Date.now(),'h',location.hash])});d.addEventListener('click',function(e){if(!B.live&&q.length<300)q.push([Date.now(),'c',e.target])},true);d.addEventListener('submit',function(e){if(!B.live&&q.length<300)q.push([Date.now(),'s',e.target])},true);d.addEventListener('keydown',function(e){var t=e.target;if(!B.live&&e.key==='Enter'&&!e.isComposing&&!e.shiftKey&&t&&/^(INPUT|TEXTAREA)$/.test(t.tagName)&&q.length<300)q.push([Date.now(),'k',t])},true);w.addEventListener('error',function(e){try{var t=e.target;if(t&&t!==w&&t.tagName&&(t.src||t.href))er('load',t.tagName.toLowerCase(),fn(t.src||t.href));else er('js',fn(e.filename)+':'+(e.lineno||0),e.message)}catch(x){}},true);w.addEventListener('unhandledrejection',function(e){try{var r=e.reason;er('promise','',r&&r.message?r.message:String(r))}catch(x){}});w.addEventListener('load',function(){setTimeout(function(){var s=d.createElement('script');s.src=/\.github\.io$/.test(location.hostname)?"/stats/bear-stats.js":"bear-stats.js";s.async=true;d.head.appendChild(s)},50)})})(window,document)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>柳林旧案 · 结局</title>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=20270101">
 <style>
 body { background: #111316; color: #e6e1d6; min-height: 100vh; }
 .end { max-width: 640px; margin: 0 auto; padding: 10vh 22px 60px; }
@@ -16,7 +16,7 @@ h1 { font-family: "KaiTi", "STKaiti", "楷体", serif; font-weight: 400; font-si
 .btns a, .btns button { background: #e6e1d6; color: #111; border: 0; border-radius: 6px; padding: 9px 20px; text-decoration: none; cursor: pointer; font-size: 15px; }
 .btns .ghost { background: transparent; color: #9a958a; border: 1px solid #44464c; }
 .more { margin-top: 30px; color: #7c786f; font-size: 13px; line-height: 1.8; }
-/* 2026-11-15：作者区——《河灯秘事》小卡＋小红书小卡并排（手机上下排） */
+
 .author { margin-top: 48px; }
 .author .sep { display: flex; align-items: center; gap: 14px; color: #6f6b62; font-size: 13px; letter-spacing: 6px; margin-bottom: 20px; }
 .author .sep::before, .author .sep::after { content: ""; flex: 1; height: 1px; background: #2c2e33; }
@@ -33,7 +33,7 @@ a.mini:hover { border-color: #b08a5a; }
 .mini button { margin-left: 6px; padding: 0 8px; border: 1px solid #6f6b62; border-radius: 4px; background: transparent; color: #e7e3da; font-size: 12px; cursor: pointer; }
 .author .fine { margin-top: 18px; color: #6f6b62; font-size: 12px; line-height: 1.8; }
 @media (max-width: 600px) { .duo { grid-template-columns: 1fr; } }
-/* 2026-12-31：作者区加个人站 banner（照《冬夜流星》）和《冬夜流星》小卡；小红书卡换新二维码、占整行 */
+
 .author .home-banner { margin: 0 0 12px; }
 .mini.wide { grid-column: 1 / -1; }
 .mini.wide .qr { width: 96px; height: 96px; }
@@ -41,18 +41,20 @@ a.mini:hover { border-color: #b08a5a; }
 </head>
 <body>
 <main class="end" id="app"></main>
-<script src="js/core.js"></script>
-<script src="js/data.js"></script>
-<script src="js/data2.js"></script>
-<script src="js/data3.js"></script>
-<script src="js/data4.js"></script>
+<script src="js/core.js?v=20270101"></script>
+<script src="js/data.js?v=20270101"></script>
 <script>
 (function () {
-  const kind = ['true', 'normal', 'bad'].includes(location.hash.slice(1)) ? location.hash.slice(1) : (BM.state.ending || 'normal');
+  const st = BM.state, KINDS = ['true', 'normal', 'bad'];
+  const reached = k => st.ending === k || !!st.flags['ended_' + k];
+  const want = location.hash.slice(1);
+  const kind = KINDS.includes(want) && reached(want) ? want : (st.ending || KINDS.find(reached));
+  if (!kind) { location.replace('index.html'); return; }
+  if (want !== kind) history.replaceState(null, '', '#' + kind);
   const e = BM_DATA.endings[kind];
   document.title = '柳林旧案 · ' + e.name + '《' + e.title + '》';
   const more = {
-    bad: '',  // 用户 2026-11-12：坏结局、普通结局底下的提示句都去掉，只留真结局那句
+    bad: '',
     normal: '',
     true: '你看清了那个雨夜。'
   }[kind];
@@ -60,7 +62,7 @@ a.mini:hover { border-color: #b08a5a; }
     + e.text.split('\n').map(p => p ? '<p>' + BM.kw(BM.esc(p)) + '</p>' : '<p>&nbsp;</p>').join('') + '</div>' + (e.last ? '<div class="last">' + BM.esc(e.last).replace(/\n/g, '<br>') + '</div>' : '')
     + (more ? '<p class="more">' + BM.esc(more) + '</p>' : '')
     + '<div class="btns">' + (kind === 'true' ? '<button type="button" id="replay">回到 17:10 再说一次</button>' : '') + '<a class="ghost" href="index.html" id="back">回到许禾的电脑</a><button class="ghost" type="button" id="reset">重新开始</button></div>'
-    + '<section class="author">' + (kind === 'true' ? '<div class="sep">感谢游玩</div>'  // 2026-12-31：banner、作品小卡、二维码只在真结局出现
+    + '<section class="author">' + (kind === 'true' ? '<div class="sep">感谢游玩</div>'
     + '<a class="home-banner" href="https://xiaoxiong-game.github.io/portfolio/full.html" target="_blank" rel="noopener"><span class="hb-in"><b>小熊饼干的作品集</b><span class="hb-t">许禾她们不查案的时候，就爱在这儿吃冰粉。</span><i>去逛逛 ↗</i></span></a><div class="duo">'
     + '<a class="mini" id="lxCard" href="https://miyeji.cn/games/dong-ye-liu-xing" target="_blank" rel="noopener"><img src="img/liuxing-thumb.jpg" alt=""><div class="t"><b>《冬夜流星》</b><span class="q">“有些话，他一直没说出口。”</span>小熊饼干的新作<br><span class="go">去玩 ↗</span></div></a>'
     + '<a class="mini" id="hdCard" href="https://miyeji.cn/games/he-deng-mi-shi" target="_blank" rel="noopener"><img src="img/hedeng-thumb.jpg" alt=""><div class="t"><b>《河灯秘事》</b><span class="q">“这几天别喊我名字，打字也别打。”</span>小熊饼干的上一部作品<br><span class="go">去玩 ↗</span></div></a>'
@@ -73,9 +75,9 @@ a.mini:hover { border-color: #b08a5a; }
     if (BM.cond('notice')) { BM.set('called'); location.href = 'call.html#/call'; }
     else location.href = 'index.html';
   });
-  if (kind === 'normal') document.getElementById('back').addEventListener('click', () => { BM.markRead('end_back_normal'); BM.markRead('n_jcyLaw'); });  // 普通结局：回到桌面后，澜江检察推送普法文章（桌面的新消息提示会弹出来）
+  if (kind === 'normal') document.getElementById('back').addEventListener('click', () => { BM.markRead('end_back_normal'); BM.markRead('n_jcyLaw'); });
   document.getElementById('reset').addEventListener('click', () => { if (confirm('清除全部进度，从头开始？')) { BM.reset(); location.href = 'index.html'; } });
-  { const cp = document.getElementById('xhsCopy'); let tm = 0; if (cp) cp.addEventListener('click', async () => { const id = document.getElementById('xhsId').textContent.trim(); let ok = false; try { await navigator.clipboard.writeText(id); ok = true; } catch (err) { const t = document.createElement('textarea'); t.value = id; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(t); t.select(); try { ok = document.execCommand('copy'); } catch (e2) { ok = false; } t.remove(); } cp.textContent = ok ? '已复制' : '长按号码复制'; clearTimeout(tm); tm = setTimeout(() => { cp.textContent = '复制'; }, 2400); }); }  // 小红书号一键复制
+  { const cp = document.getElementById('xhsCopy'); let tm = 0; if (cp) cp.addEventListener('click', async () => { const id = document.getElementById('xhsId').textContent.trim(); let ok = false; try { await navigator.clipboard.writeText(id); ok = true; } catch (err) { const t = document.createElement('textarea'); t.value = id; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(t); t.select(); try { ok = document.execCommand('copy'); } catch (e2) { ok = false; } t.remove(); } cp.textContent = ok ? '已复制' : '长按号码复制'; clearTimeout(tm); tm = setTimeout(() => { cp.textContent = '复制'; }, 2400); }); }
 })();
 </script>
 </body>
