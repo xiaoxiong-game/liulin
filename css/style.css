@@ -337,5 +337,23 @@ body.viewer-body { background: #2a2c30; color: #ddd; min-height: 100vh; margin: 
 .intro .follow button:hover { border-color: #e7e3da; }
 .intro .links { margin: 22px 0 8px; }
 @media (max-width: 420px) { .intro .follow { gap: 14px; padding: 14px; } .intro .follow .qr { width: 88px; height: 88px; } }
+/* 2026-12-31：个人站 banner（照《冬夜流星》片尾的“去逛逛”），开场页和结局页共用；底下链接加《冬夜流星》 */
+.intro .links { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+.home-banner { display: flex; align-items: center; position: relative; overflow: hidden; height: 200px; margin: 30px 0 0; text-align: left; text-decoration: none; color: inherit; border-radius: 14px; border: 1px solid rgba(242, 211, 138, .5); background: #0c111d url(../img/author-site.jpg) right 38% / auto 150% no-repeat; box-shadow: 0 8px 26px rgba(0, 0, 0, .45); cursor: pointer; }
+.home-banner::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0c111d 0%, rgba(12, 17, 29, .96) 42%, rgba(12, 17, 29, .35) 72%, rgba(12, 17, 29, 0) 100%); }
+.home-banner .hb-in { position: relative; display: flex; flex-direction: column; align-items: flex-start; padding: 0 28px; max-width: 64%; }
+.home-banner b { font-size: 22px; font-weight: 800; color: #f2d38a; line-height: 1.4; white-space: nowrap; }
+.home-banner .hb-t { margin-top: 8px; font-size: 13.5px; line-height: 1.75; color: #d7dfeb; text-wrap: balance; }
+.home-banner i { margin-top: 16px; padding: 6px 20px; border-radius: 17px; background: #f2d38a; color: #1b2234; font-size: 14px; font-weight: 800; font-style: normal; letter-spacing: 1px; }
+.home-banner:hover i { background: #ffe3a3; }
+.intro .home-banner + .follow { margin-top: 16px; }
+@media (max-width: 520px) {
+  .home-banner { flex-direction: column; align-items: stretch; height: auto; padding: 16px 16px 18px; background: rgba(255, 255, 255, .05); border-color: rgba(242, 211, 138, .4); box-shadow: none; }
+  .home-banner::before { display: none; }
+  .home-banner::after { content: ""; order: -1; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; background: url(../img/author-site.jpg) center / cover no-repeat; }
+  .home-banner .hb-in { max-width: none; padding: 14px 0 0; align-items: center; text-align: center; }
+  .home-banner b { font-size: 19px; }
+  .home-banner i { margin-top: 12px; }
+}
 /* 2026-11-15：第 5 卷调取证据通知书页眉“本页从警务通下载打印　oa.lcga.gov.cn/jwt”放大（用户定 15px） */
 .paper .pn.pn-print { font-size: 15px; }
