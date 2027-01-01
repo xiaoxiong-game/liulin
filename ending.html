@@ -33,6 +33,10 @@ a.mini:hover { border-color: #b08a5a; }
 .mini button { margin-left: 6px; padding: 0 8px; border: 1px solid #6f6b62; border-radius: 4px; background: transparent; color: #e7e3da; font-size: 12px; cursor: pointer; }
 .author .fine { margin-top: 18px; color: #6f6b62; font-size: 12px; line-height: 1.8; }
 @media (max-width: 600px) { .duo { grid-template-columns: 1fr; } }
+/* 2026-12-31：作者区加个人站 banner（照《冬夜流星》）和《冬夜流星》小卡；小红书卡换新二维码、占整行 */
+.author .home-banner { margin: 0 0 12px; }
+.mini.wide { grid-column: 1 / -1; }
+.mini.wide .qr { width: 96px; height: 96px; }
 </style>
 </head>
 <body>
@@ -56,9 +60,11 @@ a.mini:hover { border-color: #b08a5a; }
     + e.text.split('\n').map(p => p ? '<p>' + BM.kw(BM.esc(p)) + '</p>' : '<p>&nbsp;</p>').join('') + '</div>' + (e.last ? '<div class="last">' + BM.esc(e.last).replace(/\n/g, '<br>') + '</div>' : '')
     + (more ? '<p class="more">' + BM.esc(more) + '</p>' : '')
     + '<div class="btns">' + (kind === 'true' ? '<button type="button" id="replay">回到 17:10 再说一次</button>' : '') + '<a class="ghost" href="index.html" id="back">回到许禾的电脑</a><button class="ghost" type="button" id="reset">重新开始</button></div>'
-    + '<section class="author"><div class="sep">感谢游玩</div><div class="duo">'
+    + '<section class="author"><div class="sep">感谢游玩</div>'
+    + '<a class="home-banner" href="https://xiaoxiong-game.github.io/portfolio/full.html" target="_blank" rel="noopener"><span class="hb-in"><b>小熊饼干的作品集</b><span class="hb-t">许禾她们不查案的时候，就爱在这儿吃冰粉。</span><i>去逛逛 ↗</i></span></a><div class="duo">'
+    + '<a class="mini" id="lxCard" href="https://miyeji.cn/games/dong-ye-liu-xing" target="_blank" rel="noopener"><img src="img/liuxing-thumb.jpg" alt=""><div class="t"><b>《冬夜流星》</b><span class="q">“有些话，他一直没说出口。”</span>小熊饼干的新作<br><span class="go">去玩 ↗</span></div></a>'
     + '<a class="mini" id="hdCard" href="https://miyeji.cn/games/he-deng-mi-shi" target="_blank" rel="noopener"><img src="img/hedeng-thumb.jpg" alt=""><div class="t"><b>《河灯秘事》</b><span class="q">“这几天别喊我名字，打字也别打。”</span>小熊饼干的上一部作品<br><span class="go">去玩 ↗</span></div></a>'
-    + '<div class="mini"><img class="qr" src="img/author-xhs-qr.png" alt="小熊饼干的小红书二维码"><div class="t"><b>关注小熊饼干 不迷路</b>上线新作第一时间开玩<br>小红书号 <span class="id" id="xhsId">5290696522</span><button type="button" id="xhsCopy">复制</button></div></div>'
+    + '<div class="mini wide"><img class="qr" src="img/author-xhs-qr3.png" alt="小熊饼干的小红书二维码"><div class="t"><b>关注小熊饼干 不迷路</b>扫码或搜索小红书号关注作者小熊饼干，上线新作第一时间开玩<br>小红书号 <span class="id" id="xhsId">5290696522</span><button type="button" id="xhsCopy">复制</button></div></div>'
     + '</div><p class="fine">故事纯属虚构 · 创作者/开发者：小熊饼干，游戏中的地名、人物、机构和案件均为虚构，与现实无关，如有雷同，切勿当真。</p></section>';
   BM.markRead('end_seen'); if (BM.jcyCheck) BM.jcyCheck();
     const replay = document.getElementById('replay');
