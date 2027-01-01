@@ -70,8 +70,9 @@
       + '<p>你唯一能找到的，就是这台她留在宿舍的电脑。她说过，开机密码是你的生日：0714。</p>'
       + (hasSave ? '<button type="button" id="begin">继续</button><button type="button" id="restart" class="ghost">重新开始</button>' : '<button type="button" id="begin">打开电脑</button>')
       + '<p class="notes">没有声音 · 电脑上的每个软件都会在新的标签页打开 · 进度自动保存在本机浏览器</p>'
-      + '<section class="follow"><img class="qr" src="img/author-xhs-qr.png" alt="小熊饼干的小红书二维码"><div class="who"><p class="by">关注小熊饼干 不迷路</p><p>扫码或搜索小红书号关注作者小熊饼干，上线新作第一时间开玩</p><p class="id">小红书号 <span id="xhsId">5290696522</span><button type="button" id="xhsCopy">复制</button></p></div></section>'
-      + '<p class="links"><a href="https://miyeji.cn/games/he-deng-mi-shi" target="_blank" rel="noopener">上一部作品：《河灯秘事》 ↗</a></p>'
+      + '<a class="home-banner" href="https://xiaoxiong-game.github.io/portfolio/full.html" target="_blank" rel="noopener"><span class="hb-in"><b>小熊饼干的作品集</b><span class="hb-t">许禾她们不查案的时候，就爱在这儿吃冰粉。</span><i>去逛逛 ↗</i></span></a>'  // 2026-12-31：个人站 banner，照《冬夜流星》
+      + '<section class="follow"><img class="qr" src="img/author-xhs-qr3.png" alt="小熊饼干的小红书二维码"><div class="who"><p class="by">关注小熊饼干 不迷路</p><p>扫码或搜索小红书号关注作者小熊饼干，上线新作第一时间开玩</p><p class="id">小红书号 <span id="xhsId">5290696522</span><button type="button" id="xhsCopy">复制</button></p></div></section>'
+      + '<p class="links"><a href="https://miyeji.cn/games/dong-ye-liu-xing" target="_blank" rel="noopener">新作：《冬夜流星》 ↗</a><a href="https://miyeji.cn/games/he-deng-mi-shi" target="_blank" rel="noopener">上一部作品：《河灯秘事》 ↗</a></p>'
       + '<p class="fine">故事纯属虚构 · 创作者/开发者：小熊饼干，游戏中的地名、人物、机构和案件均为虚构，与现实无关，如有雷同，切勿当真。</p>'
       + '</div></div>';
     document.getElementById('begin').addEventListener('click', () => { sessionStorage.setItem(INTRO_KEY, '1'); BM.set('intro'); if (BM.flag('laptop')) desktop(); else lock(); });
